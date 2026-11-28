@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SINA STORE - Digital Services</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(180deg, #dce8ff 0%, #f0f5ff 100%);
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --primary-blue: #1d63ff;
+            --accent-amber: #d97706;
+            --text-dark: #1a202c;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kantumruy Pro', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            overscroll-behavior-x: none;
+            touch-action: pan-y;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-dark);
+            padding-bottom: 40px;
+            position: relative;
+        }
+
+        /* Header & Search Bar — Glass Pill Profile Style */
+        .top-wrapper {
+            background: linear-gradient(180deg, rgba(220, 232, 255, 0.94) 0%, rgba(220, 232, 255, 0.7) 75%, rgba(220, 232, 255, 0) 100%);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+            padding: 10px 10px 6px 10px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 10px;
+            max-width: 580px;
+            margin: 0 auto;
+            gap: 6px;
+            background: linear-gradient(95deg, #0b4a8c 0%, #092c50 52%, #062137 100%);
+            border-radius: 999px;
+            border: 1.5px solid rgba(147, 197, 253, 0.28);
+            box-shadow: 0 10px 26px rgba(6, 33, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        .header-left-group {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .menu-glass-btn {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 1px solid rgba(186, 230, 253, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .menu-glass-btn:active {
+            transform: scale(0.92);
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            cursor: pointer;
+        }
+
+        .logo-circle {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 17px;
+            box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.18), 0 4px 10px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            border: 1.5px solid rgba(186, 230, 253, 0.34);
+        }
+
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-text-wrap {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            line-height: 1.15;
+        }
+
+        .brand-title {
+            font-weight: 800;
+            font-size: 13.5px;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-title .brand-accent {
+            background: linear-gradient(90deg, #38bdf8, #67e8f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .online-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            width: fit-content;
+            margin-top: 3px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #16a34a, #22c55e);
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            line-height: 1.2;
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.45);
+            border: 1px solid rgba(187, 247, 208, 0.45);
+        }
+
+        .online-status-dot {
+            width: 5.5px;
+            height: 5.5px;
+            border-radius: 50%;
+            background: #dcfce7;
+            box-shadow: 0 0 6px #ffffff;
+            animation: onlinePulse 1.6s ease-in-out infinite;
+        }
+
+        @keyframes onlinePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.8); }
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .balance-badge {
+            background: rgba(15, 23, 42, 0.42);
+            border: 1.5px solid rgba(148, 163, 184, 0.34);
+            color: #ffffff;
+            padding: 5px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .balance-badge i {
+            color: #60a5fa;
+            font-size: 12px;
+        }
+
+        .header-pill-capsule {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            background: rgba(15, 23, 42, 0.42);
+            border: 1.5px solid rgba(148, 163, 184, 0.28);
+            border-radius: 999px;
+            padding: 3px;
+        }
+
+        .icon-btn {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 1px solid transparent;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn.active-search,
+        .icon-btn.active-pill {
+            background: rgba(59, 130, 246, 0.35);
+            border-color: rgba(147, 197, 253, 0.4);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background: linear-gradient(180deg, #071324 0%, #0b1c33 100%);
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .top-wrapper {
+            background: linear-gradient(180deg, rgba(7, 19, 36, 0.94) 0%, rgba(7, 19, 36, 0.65) 75%, rgba(7, 19, 36, 0) 100%);
+        }
+
+        body.dark-mode .search-pill-container {
+            background: rgba(15, 23, 42, 0.85);
+            border-color: rgba(148, 163, 184, 0.25);
+        }
+
+        body.dark-mode .search-pill-input {
+            background: #0f172a;
+            border-color: rgba(56, 189, 248, 0.4);
+            color: #f8fafc;
+        }
+
+        body.dark-mode .service-card,
+        body.dark-mode .page-card,
+        body.dark-mode .store-footer-info,
+        body.dark-mode .side-drawer,
+        body.dark-mode .modal-box {
+            background: #0f172a !important;
+            border-color: rgba(148, 163, 184, 0.22);
+            color: #f1f5f9;
+        }
+
+        body.dark-mode #durationModal,
+        body.dark-mode #durationModal .modal-box {
+            background: #071324 !important;
+        }
+
+        body.dark-mode .packages-group-card,
+        body.dark-mode .qty-box-wrapper,
+        body.dark-mode .buy-now-dock,
+        body.dark-mode .pkg-card-tile,
+        body.dark-mode .drawer-item,
+        body.dark-mode .invoice-card,
+        body.dark-mode .step-box,
+        body.dark-mode .topup-tier {
+            background: #111f38 !important;
+            border-color: #1e3357;
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .pkg-card-tile.selected {
+            background: #172f56 !important;
+            border-color: #38bdf8;
+        }
+
+        body.dark-mode .service-title,
+        body.dark-mode .pkg-tile-title,
+        body.dark-mode .footer-line-khqr,
+        body.dark-mode .modal-header h4,
+        body.dark-mode .total-row,
+        body.dark-mode .qty-value,
+        body.dark-mode .input-group label {
+            color: #f8fafc !important;
+        }
+
+        body.dark-mode .input-group input,
+        body.dark-mode .input-group select,
+        body.dark-mode .input-group textarea {
+            background: #0b1629;
+            border-color: #334155;
+            color: #f8fafc;
+        }
+
+        body.dark-mode .bank-mini-badge {
+            background: #1e293b;
+            border-color: #334155;
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .select-pkg-btn {
+            background: #0b1629;
+            border-color: #334155;
+            color: #f8fafc;
+        }
+
+        /* Side Drawer Menu */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 950;
+            display: none;
+        }
+
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            max-width: 84vw;
+            height: 100%;
+            background: #ffffff;
+            z-index: 960;
+            box-shadow: 8px 0 30px rgba(0, 0, 0, 0.18);
+            transform: translateX(-100%);
+            visibility: hidden;
+            transition: transform 0.25s ease-out, visibility 0.25s ease-out;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 16px;
+        }
+
+        .side-drawer.open {
+            transform: translateX(0);
+            visibility: visible;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1.5px solid rgba(148, 163, 184, 0.2);
+            margin-bottom: 15px;
+        }
+
+        .drawer-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .drawer-menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .drawer-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 15px;
+            border-radius: 14px;
+            border: 1px solid transparent;
+            background: #f8fafc;
+            color: #1e293b;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: none;
+            transition: all 0.18s;
+        }
+
+        .drawer-item.active-menu {
+            background: #eff6ff;
+            color: #1d63ff;
+            border-color: #bfdbfe;
+        }
+
+        .drawer-item i {
+            width: 22px;
+            text-align: center;
+            font-size: 16px;
+            color: #1d63ff;
+        }
+
+        /* Search Pill Bar */
+        .search-bar-wrapper {
+            max-width: 580px;
+            width: 100%;
+            margin: 8px auto 0 auto;
+            padding: 0 2px 4px 2px;
+            display: none;
+        }
+
+        .search-bar-wrapper.show {
+            display: block;
+        }
+
+        .search-pill-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 5px;
+            border-radius: 50px;
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.08);
+            border: 1.5px solid #e2e8f0;
+        }
+
+        .search-pill-input {
+            flex: 1;
+            min-width: 0;
+            border: 1.5px solid #93c5fd;
+            background: #ffffff;
+            padding: 9px 14px;
+            border-radius: 50px;
+            font-size: 13.5px;
+            color: #1e293b;
+            outline: none;
+        }
+
+        .search-pill-btn {
+            background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* Container & Views */
+        .container {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 12px 14px 20px 14px;
+        }
+
+        .page-view {
+            display: none;
+            width: 100%;
+        }
+
+        .page-view.active-view {
+            display: block;
+        }
+
+        .user-greeting-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-radius: 14px;
+            background: rgba(29, 99, 255, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .reseller-chip {
+            background: linear-gradient(90deg, #f59e0b, #d97706);
+            color: #ffffff;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 800;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            border-radius: 22px;
+            padding: 22px 18px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(30, 58, 138, 0.28);
+            margin-bottom: 18px;
+        }
+
+        .banner-overlay {
+            position: relative;
+            z-index: 2;
+        }
+
+        .banner h2 {
+            color: #fbbf24;
+            font-size: 19px;
+            margin-bottom: 6px;
+            font-weight: 800;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .banner p {
+            font-size: 13px;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .banner-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.65);
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            font-weight: 700;
+        }
+
+        /* Service Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 13px 10px;
+            text-align: center;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            cursor: pointer;
+            transition: transform 0.16s ease;
+            min-width: 0;
+        }
+
+        .service-card:active {
+            transform: scale(0.96);
+        }
+
+        .service-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.14);
+            overflow: hidden;
+            background: #1d63ff;
+        }
+
+        .service-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .service-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            color: #0f172a;
+            word-break: break-word;
+        }
+
+        .service-stock-line {
+            font-size: 10.5px;
+            color: #64748b;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .card-buy-now-btn {
+            width: 100%;
+            padding: 7px 10px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #3b82f6, #1d63ff);
+            color: #ffffff;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            box-shadow: 0 3px 8px rgba(29, 99, 255, 0.25);
+        }
+
+        .no-result {
+            grid-column: span 2;
+            text-align: center;
+            padding: 30px 15px;
+            color: #64748b;
+            font-size: 13.5px;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 18px;
+            display: none;
+        }
+
+        /* Sub-pages Cards */
+        .page-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 16px;
+        }
+
+        .topup-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 14px 0;
+        }
+
+        .topup-tier {
+            padding: 12px 6px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 14px;
+            color: #1e293b;
+            cursor: pointer;
+            background: #f8fafc;
+        }
+
+        .topup-tier.selected {
+            border-color: #1d63ff;
+            background: #eff6ff;
+            color: #1d63ff;
+        }
+
+        .invoice-card {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+            background: #f8fafc;
+        }
+
+        .invoice-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .step-box {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .step-num {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #1d63ff;
+            color: #fff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Store Footer */
+        .store-footer-info {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 16px 14px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(30, 58, 138, 0.06);
+        }
+
+        .footer-line-24h {
+            font-size: 15px;
+            font-weight: 800;
+            color: #1d4ed8;
+            margin-bottom: 4px;
+        }
+
+        .footer-line-khqr {
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 12px;
+        }
+
+        .bank-badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .bank-mini-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .bank-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 800;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 14px;
+        }
+
+        .modal-box {
+            background: #fff;
+            width: 100%;
+            max-width: 460px;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+            padding-bottom: 12px;
+        }
+
+        .modal-header h4 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .close-btn {
+            background: #f1f5f9;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 15px;
+            color: #334155;
+            flex-shrink: 0;
+        }
+
+        /* Full-Screen Product Modal */
+        #durationModal {
+            padding: 0;
+            align-items: stretch;
+            justify-content: flex-start;
+            background: #f8fafc;
+        }
+
+        #durationModal .modal-box {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            height: 100vh;
+            max-height: 100vh;
+            border-radius: 0;
+            padding: 14px 14px 175px 14px;
+            box-shadow: none;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-breadcrumb {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 2px 10px 2px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #64748b;
+        }
+
+        .modal-breadcrumb-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .modal-breadcrumb-home {
+            cursor: pointer;
+            color: #1d63ff;
+        }
+
+        .product-top-media-box {
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            padding: 16px 12px 12px 12px;
+            background: linear-gradient(135deg, #2b1427 0%, #172138 48%, #0a1426 100%);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .product-media-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.35) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .product-hero-overlay {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 4px;
+        }
+
+        .product-hero-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 15px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 24px;
+            overflow: hidden;
+            background: #1d63ff;
+            border: 2px solid rgba(147, 197, 253, 0.65);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        .product-hero-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-hero-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-hero-sub {
+            margin-top: 3px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: rgba(241, 245, 249, 0.92);
+        }
+
+        .product-hero-trust-row {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .media-trust-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: linear-gradient(90deg, #2563eb, #1d63ff);
+            color: #ffffff;
+            padding: 4.5px 8.5px;
+            border-radius: 50px;
+            font-size: 9.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(29, 99, 255, 0.35);
+        }
+
+        .product-bottom-video-box {
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            background: #000000;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+            display: none;
+            position: relative;
+        }
+
+        .product-bottom-video-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .product-bottom-video-box video {
+            width: 100%;
+            max-height: 300px;
+            height: auto;
+            display: block;
+            background: #000000;
+            object-fit: contain;
+        }
+
+        .product-bottom-video-box iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            display: block;
+            background: #000000;
+        }
+
+        .video-sound-toggle {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 5;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(15, 23, 42, 0.72);
+            color: #ffffff;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Packages */
+        .packages-group-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .select-pkg-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #ffffff;
+            color: #0f172a;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 5px 10px;
+            font-size: 11.5px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .select-pkg-btn i {
+            color: #1d63ff;
+        }
+
+        .duration-grid-2col {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+        }
+
+        .pkg-card-tile {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 11px;
+            padding: 7px 8px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 46px;
+            transition: all 0.15s ease;
+        }
+
+        .pkg-card-tile.selected {
+            border: 2px solid #0ea5e9;
+            background: #f0f9ff;
+            box-shadow: 0 3px 8px rgba(14, 165, 233, 0.16);
+        }
+
+        .pkg-card-tile.out-of-stock {
+            opacity: 0.48;
+            cursor: not-allowed;
+        }
+
+        .pkg-tile-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 11.5px;
+            overflow: hidden;
+        }
+
+        .pkg-tile-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .pkg-tile-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .pkg-tile-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #334155;
+            line-height: 1.2;
+        }
+
+        .pkg-tile-price {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #0284c7;
+        }
+
+        .pkg-tile-stock {
+            font-size: 9px;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        /* Quantity Box */
+        .qty-box-wrapper {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+
+        .qty-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(148, 163, 184, 0.35);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .qty-value {
+            font-size: 17px;
+            font-weight: 800;
+            min-width: 26px;
+            text-align: center;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14.5px;
+            font-weight: 800;
+        }
+
+        .total-price-highlight {
+            font-size: 19px;
+            color: #d97706;
+            font-weight: 800;
+        }
+
+        .auto-delivery-note {
+            background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .auto-delivery-note-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #1d4ed8;
+        }
+
+        .auto-delivery-note-sub {
+            font-size: 11px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        /* Floating Buy Dock */
+        .buy-now-dock {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: 576px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 12px 14px;
+            box-shadow: 0 -2px 24px rgba(15, 23, 42, 0.16);
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            z-index: 30;
+        }
+
+        .buy-now-status {
+            font-size: 13px;
+            font-weight: 700;
+            color: #64748b;
+            margin-bottom: 9px;
+        }
+
+        .buy-now-status strong {
+            color: #0284c7;
+        }
+
+        .buy-dock-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-buy-now-pill {
+            flex: 1;
+            padding: 13px 14px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #3b82f6, #1d63ff);
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            box-shadow: 0 5px 14px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-buy-now-pill.is-disabled {
+            background: #93b8f8;
+            box-shadow: none;
+        }
+
+        .btn-buy-bal {
+            padding: 13px 14px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #059669, #10b981);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        /* KHQR Clean Card */
+        .khqr-clean-card {
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 26px;
+            padding: 22px 18px 18px 18px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+            border: 1.5px solid #e2e8f0;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .khqr-green-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #2c8653;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 800;
+            padding: 8px 30px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            box-shadow: 0 5px 14px rgba(44, 134, 83, 0.28);
+        }
+
+        .khqr-banks-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .khqr-dash-line {
+            flex: 1;
+            border-top: 1.5px dashed #cbd5e1;
+        }
+
+        .khqr-banks-logos {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .khqr-aba-rect {
+            background: #0d5279;
+            color: #ffffff;
+            font-size: 11.5px;
+            font-weight: 900;
+            padding: 7px 10px;
+            border-radius: 3px;
+        }
+
+        .khqr-aba-rect .aba-apostrophe {
+            color: #ef4444;
+        }
+
+        .khqr-acleda-lockup {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .khqr-acleda-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+            color: #162a52;
+        }
+
+        .khqr-acleda-text strong { font-size: 12px; font-weight: 900; }
+        .khqr-acleda-text span { font-size: 6.5px; font-weight: 800; margin-top: 2px; }
+
+        .khqr-acleda-circle {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #162a52;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .khqr-frame-box {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 12px;
+            background: #ffffff;
+            display: inline-flex;
+            margin: 0 auto 10px auto;
+        }
+
+        .khqr-frame-box img {
+            width: 215px;
+            height: 215px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .khqr-clean-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 8px;
+            border-top: 1px dashed #e2e8f0;
+        }
+
+        .khqr-timer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #1e293b;
+            font-size: 13.5px;
+            font-weight: 700;
+        }
+
+        .khqr-timer-ring {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            border: 2.5px solid #cbd5e1;
+            border-top-color: #0ea5e9;
+            animation: khqrSpin 1.1s linear infinite;
+        }
+
+        @keyframes khqrSpin { to { transform: rotate(360deg); } }
+
+        .khqr-download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: transparent;
+            border: none;
+            color: #0ea5e9;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* Delivery Box */
+        .delivery-box {
+            background: #ecfdf5;
+            border: 2px solid #10b981;
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+            color: #065f46;
+        }
+
+        .delivery-details-list {
+            background: #ffffff;
+            border: 1.5px solid #bbf7d0;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin: 12px 0;
+            text-align: left;
+            font-size: 13.5px;
+            color: #1e293b;
+            line-height: 1.75;
+        }
+
+        .delivery-key-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .delivery-code {
+            flex: 1;
+            background: #f8fafc;
+            border: 1.5px dashed #059669;
+            padding: 9px 11px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 13px;
+            font-weight: 700;
+            color: #065f46;
+            word-break: break-all;
+            white-space: pre-wrap;
+        }
+
+        .btn-copy-key {
+            flex-shrink: 0;
+            border: none;
+            background: linear-gradient(90deg, #059669, #10b981);
+            color: #ffffff;
+            padding: 10px 13px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-link-jump {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 13px;
+            background: #1d63ff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 14.5px;
+            margin-top: 8px;
+        }
+
+        /* Forms & Buttons */
+        .input-group { margin-bottom: 11px; }
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #334155;
+        }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 13.5px;
+            outline: none;
+            background: #fff;
+        }
+
+        .btn-confirm {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #1d63ff, #3b82f6);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .btn-success { background: linear-gradient(90deg, #059669, #10b981); }
+        .btn-danger { background: linear-gradient(90deg, #dc2626, #ef4444); }
+        .btn-sm {
+            border: none;
+            padding: 5px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        /* Toast */
+        .toast-notice {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: rgba(15, 23, 42, 0.94);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.22s ease;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast-notice.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="toast-notice" id="toastNotice"></div>
+
+    <div class="top-wrapper">
+        <header>
+            <div class="header-left-group">
+                <button class="menu-glass-btn" onclick="openDrawer()" title="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo-area" onclick="switchPageView('viewServices')">
+                    <div class="logo-circle" id="headerProfileLogo">S</div>
+                    <div class="brand-text-wrap">
+                        <div class="brand-title" id="headerBrandName">SINA <span class="brand-accent">STORE</span></div>
+                        <div class="online-status-pill"><span class="online-status-dot"></span> Online</div>
+                    </div>
+                </div>
+            </div>
+            <div class="header-icons">
+                <div class="balance-badge" onclick="switchPageView('viewTopup')" title="Top Up">
+                    <i class="fas fa-wallet"></i> $<span id="userBalanceDisplay">0.00</span>
+                </div>
+                <div class="header-pill-capsule">
+                    <button class="icon-btn active-search" id="toggleSearchBtn" onclick="toggleSearchBar()" title="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="icon-btn" id="themeToggleBtn" onclick="toggleThemeMode()" title="Theme">
+                        <i class="fas fa-moon" id="themeToggleIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="search-bar-wrapper show" id="searchBarWrapper">
+            <div class="search-pill-container">
+                <input type="text" class="search-pill-input" id="searchInput" placeholder="ស្វែងរកសេវាកម្ម / Search..." oninput="filterServices()">
+                <button class="search-pill-btn" onclick="filterServices()">Search</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Side Drawer -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+    <div class="side-drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <div class="drawer-user">
+                <div class="logo-circle" id="drawerProfileLogo" style="width:36px;height:36px;font-size:15px;">S</div>
+                <div style="min-width:0;">
+                    <div id="drawerUserName" style="font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">SINA STORE</div>
+                    <div style="font-size:11.5px;color:#1d63ff;font-weight:700;">Balance: $<span id="drawerBalance">0.00</span></div>
+                </div>
+            </div>
+            <button class="close-btn" onclick="closeDrawer()"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div class="drawer-menu-list">
+            <button class="drawer-item active-menu" id="menuBtnServices" onclick="switchPageView('viewServices', this)">
+                <i class="fas fa-th-large"></i> Services / ទំនិញ
+            </button>
+            <button class="drawer-item" id="menuBtnInvoices" onclick="switchPageView('viewInvoices', this)">
+                <i class="fas fa-receipt"></i> Invoices / វិក័យបត្រ
+            </button>
+            <button class="drawer-item" id="menuBtnTopup" onclick="switchPageView('viewTopup', this)">
+                <i class="fas fa-wallet"></i> Top Up / បញ្ចូលប្រាក់
+            </button>
+            <button class="drawer-item" id="menuBtnHowTo" onclick="switchPageView('viewHowTo', this)">
+                <i class="fas fa-book-open"></i> How to Buy / របៀបទិញ
+            </button>
+            <a class="drawer-item" id="contactAdminLink" href="https://t.me/kingSina169" target="_blank" onclick="closeDrawer()">
+                <i class="fab fa-telegram-plane"></i> Contact Admin
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- View 1: Services -->
+        <div id="viewServices" class="page-view active-view">
+            <div class="user-greeting-strip" id="userGreetingStrip" style="display:none;">
+                <span id="userGreetingText">👋 សួស្ដី!</span>
+                <span class="reseller-chip" id="resellerBadge" style="display:none;">⭐ RESELLER</span>
+            </div>
+
+            <div class="banner" id="mainBanner">
+                <img id="bannerBgImg" src="" alt="Banner" style="display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;">
+                <div id="bannerDarkScrim" style="display:none; position:absolute; inset:0; background:linear-gradient(135deg, rgba(15,23,42,0.55), rgba(30,58,138,0.68)); z-index:1;"></div>
+                <div class="banner-overlay">
+                    <h2>SINA STORE • Digital Services</h2>
+                    <p>ទិញភ្លាម ទទួលបាន Key & លីងដំឡើងដោយស្វ័យប្រវត្តិ ២៤ម៉ោង</p>
+                    <span class="banner-badge"><i class="fas fa-bolt"></i> Auto Delivery • 100% Secure</span>
+                </div>
+            </div>
+
+            <div class="grid" id="servicesGrid">
+                <div class="no-result" style="display:block;">
+                    <i class="fas fa-spinner fa-spin" style="font-size:22px; color:#1d63ff; margin-bottom:6px; display:block;"></i>
+                    កំពុងទាញយកទំនិញ...
+                </div>
+            </div>
+
+            <div class="store-footer-info">
+                <div class="footer-line-24h">បើកដំណើរការ 24/7</div>
+                <div class="footer-line-khqr">បង់ប្រាក់ KHQR ដោយស្វ័យប្រវត្តិ • លឿនរហ័ស & សុវត្ថិភាព 100%</div>
+                <div class="bank-badges-row">
+                    <div class="bank-mini-badge"><span class="bank-dot" style="background:#005d8f;">ABA</span><span>ABA Bank</span></div>
+                    <div class="bank-mini-badge"><span class="bank-dot" style="background:#1b365d;">ACL</span><span>ACLEDA</span></div>
+                    <div class="bank-mini-badge"><span class="bank-dot" style="background:#e11d48;">QR</span><span>KHQR</span></div>
+                    <div class="bank-mini-badge"><span class="bank-dot" style="background:#65a30d;">W</span><span>Wing</span></div>
+                    <div class="bank-mini-badge"><span class="bank-dot" style="background:#f97316;">TM</span><span>TrueMoney</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 2: Invoices -->
+        <div id="viewInvoices" class="page-view">
+            <div class="page-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                    <h3 style="font-size:17px; font-weight:800;"><i class="fas fa-receipt" style="color:#1d63ff;"></i> វិក័យបត្ររបស់អ្នក</h3>
+                    <button class="btn-sm" style="background:#1d63ff;" onclick="switchPageView('viewServices')">+ ទិញបន្ថែម</button>
+                </div>
+                <div id="invoicesListContainer"></div>
+            </div>
+        </div>
+
+        <!-- View 3: Top Up -->
+        <div id="viewTopup" class="page-view">
+            <div class="page-card">
+                <h3 style="font-size:17px; font-weight:800; margin-bottom:6px;"><i class="fas fa-wallet" style="color:#1d63ff;"></i> បញ្ចូលទឹកប្រាក់ (ABA KHQR)</h3>
+                <p style="font-size:13px; color:#64748b; margin-bottom:12px;">សមតុល្យបច្ចុប្បន្ន៖ <strong style="color:#1d63ff;">$<span id="topupPageBalance">0.00</span></strong></p>
+
+                <label style="font-size:12.5px; font-weight:700;">ជ្រើសរើសចំនួនទឹកប្រាក់ ($):</label>
+                <div class="topup-grid">
+                    <div class="topup-tier" onclick="selectTopupAmount(1, this)">$1.00</div>
+                    <div class="topup-tier" onclick="selectTopupAmount(2.5, this)">$2.50</div>
+                    <div class="topup-tier" onclick="selectTopupAmount(5, this)">$5.00</div>
+                    <div class="topup-tier" onclick="selectTopupAmount(10, this)">$10.00</div>
+                    <div class="topup-tier" onclick="selectTopupAmount(20, this)">$20.00</div>
+                    <div class="topup-tier" onclick="selectTopupAmount(50, this)">$50.00</div>
+                </div>
+
+                <div class="input-group">
+                    <label>ឬវាយចំនួនផ្ទាល់ខ្លួន ($):</label>
+                    <input type="number" step="0.5" id="customTopupInput" placeholder="ឧ. 5.00">
+                </div>
+
+                <button class="btn-confirm" onclick="generateTopupQR()">
+                    <i class="fas fa-qrcode"></i> បង្កើត KHQR បញ្ចូលប្រាក់
+                </button>
+
+                <div id="topupQrSection" style="display:none; margin-top:16px;">
+                    <div id="topupErrorBox" style="display:none; background:#fef2f2; border:1.5px solid #ef4444; color:#b91c1c; border-radius:16px; padding:14px; text-align:center; margin-bottom:12px;">
+                        <div style="font-weight:800; font-size:14px;">បរាជ័យក្នុងការបង្កើត KHQR!</div>
+                        <div id="topupErrorDetail" style="font-size:12px; margin-top:4px;"></div>
+                    </div>
+                    <div id="topupSuccessBox" style="display:none;">
+                        <div class="khqr-clean-card">
+                            <div class="khqr-green-pill"><span id="topupQrAmountVal">0.00</span> <span>USD</span></div>
+                            <div class="khqr-banks-divider">
+                                <span class="khqr-dash-line"></span>
+                                <div class="khqr-banks-logos">
+                                    <div class="khqr-aba-rect">ABA<span class="aba-apostrophe">'</span>&nbsp;BANK</div>
+                                    <div class="khqr-acleda-lockup">
+                                        <div class="khqr-acleda-text"><strong>ACLEDA</strong><span>BANK</span></div>
+                                        <div class="khqr-acleda-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 7L12 19L19 7L12 11.5L5 7Z" fill="#d4a017"/><circle cx="15.5" cy="7.5" r="2.2" fill="#ffffff"/></svg></div>
+                                    </div>
+                                </div>
+                                <span class="khqr-dash-line"></span>
+                            </div>
+                            <div class="khqr-frame-box"><img id="topupQrImg" src="" alt="KHQR"></div>
+                            <div style="font-size:11.5px; color:#64748b; margin-bottom:6px; font-weight:600;">Account Balance Top-Up</div>
+                            <div class="khqr-clean-footer">
+                                <div class="khqr-timer-pill"><span class="khqr-timer-ring"></span> <span id="topupQrTimer">09:00</span></div>
+                                <button type="button" class="khqr-download-btn" onclick="downloadQrImage('topupQrImg', 'SINA_STORE_TOPUP_KHQR.png')">
+                                    <i class="fas fa-download"></i> Download QR
+                                </button>
+                            </div>
+                        </div>
+                        <div style="text-align:center; padding:12px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:14px; color:#1d4ed8; font-size:12.5px; font-weight:700;">
+                            <i class="fas fa-spinner fa-spin"></i> កំពុងរង់ចាំការបង់ប្រាក់... (លុយនឹងចូលដោយស្វ័យប្រវត្តិ)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 4: How to Buy -->
+        <div id="viewHowTo" class="page-view">
+            <div class="page-card">
+                <h3 style="font-size:17px; font-weight:800; margin-bottom:14px;"><i class="fas fa-book-open" style="color:#1d63ff;"></i> របៀបទិញទំនិញងាយៗ</h3>
+                <div class="step-box">
+                    <div class="step-num">1</div>
+                    <div>
+                        <div style="font-weight:800; font-size:14px;">ជ្រើសរើសទំនិញ & រយៈពេល</div>
+                        <div style="font-size:12.5px; color:#64748b; margin-top:2px;">ចុចលើទំនិញដែលត្រូវការ រួចរើសកញ្ចប់ និងចំនួន Key។</div>
+                    </div>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">2</div>
+                    <div>
+                        <div style="font-weight:800; font-size:14px;">ស្កេន KHQR ឬប្រើសមតុល្យ</div>
+                        <div style="font-size:12.5px; color:#64748b; margin-top:2px;">បង់ប្រាក់តាម ABA / ACLEDA / ធនាគារណាមួយដែលគាំទ្រ KHQR។</div>
+                    </div>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">3</div>
+                    <div>
+                        <div style="font-weight:800; font-size:14px;">ទទួលបាន Key ភ្លាមៗ</div>
+                        <div style="font-size:12.5px; color:#64748b; margin-top:2px;">ពេលបាញ់លុយរួច Key នឹងលោតជូនភ្លាម ទាំងលើ Mini App និងផ្ញើចូល Chat Bot ផងដែរ!</div>
+                    </div>
+                </div>
+                <button class="btn-confirm" onclick="switchPageView('viewServices')">ទៅកាន់ទំនិញឥឡូវនេះ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full-Screen Product & Payment Modal -->
+    <div class="modal-overlay" id="durationModal">
+        <div class="modal-box">
+            <div class="modal-breadcrumb">
+                <div class="modal-breadcrumb-left">
+                    <span class="modal-breadcrumb-home" onclick="closeModal('durationModal')"><i class="fas fa-arrow-left"></i> Home</span>
+                    <span>›</span>
+                    <span id="modalServiceTitle">Service</span>
+                </div>
+                <button class="close-btn" onclick="closeModal('durationModal')"><i class="fas fa-times"></i></button>
+            </div>
+
+            <!-- Step 1: Select Package -->
+            <div id="orderStep1">
+                <div class="product-top-media-box" id="productTopMediaBox"></div>
+                <div class="product-bottom-video-box" id="productBottomVideoBox"></div>
+
+                <div class="packages-group-card">
+                    <div class="select-pkg-btn"><i class="fas fa-box-open"></i> Select Package</div>
+                    <div class="duration-grid-2col" id="durationList"></div>
+                </div>
+
+                <div class="qty-box-wrapper">
+                    <div class="qty-row">
+                        <div>
+                            <div style="font-size:14px; font-weight:800;">ចំនួន / Quantity</div>
+                            <div style="font-size:11px; color:#64748b;" id="maxStockHint">សូមជ្រើសរើសកញ្ចប់ជាមុន</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button type="button" class="qty-btn" onclick="changeOrderQty(-1)">−</button>
+                            <span class="qty-value" id="orderQtyDisplay">1</span>
+                            <button type="button" class="qty-btn" onclick="changeOrderQty(1)">+</button>
+                        </div>
+                    </div>
+                    <div class="total-row">
+                        <span>តម្លៃសរុប / Total:</span>
+                        <span class="total-price-highlight" id="orderTotalDisplay">0.00$</span>
+                    </div>
+                </div>
+
+                <div class="auto-delivery-note">
+                    <div class="auto-delivery-note-title">
+                        <i class="fas fa-bolt" style="color:#f59e0b;"></i> សេវាកម្ម លឿនរហ័សទាន់ចិត្ត បង់ប្រាក់ដោយស្វ័យប្រវត្តិ !
+                    </div>
+                    <div class="auto-delivery-note-sub">
+                        ពេលបាញ់លុយរួច នឹងលោត keys ឲ្យភ្លាមៗ
+                    </div>
+                </div>
+
+                <div class="buy-now-dock">
+                    <div class="buy-now-status" id="buyNowStatusText">សូមជ្រើសរើសកញ្ចប់</div>
+                    <div class="buy-dock-actions">
+                        <button type="button" class="btn-buy-now-pill" id="buyNowBtn" onclick="proceedToPayment('khqr')">
+                            <i class="fas fa-qrcode"></i> បង់ប្រាក់ KHQR
+                        </button>
+                        <button type="button" class="btn-buy-bal" id="buyWithBalBtn" onclick="proceedToPayment('balance')">
+                            <i class="fas fa-wallet"></i> សមតុល្យ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: KHQR Payment -->
+            <div id="orderStep2" style="display:none;">
+                <div id="khqrErrorBox" style="display:none; background:#fef2f2; border:1.5px solid #ef4444; color:#b91c1c; border-radius:16px; padding:16px; text-align:center; margin-bottom:14px;">
+                    <i class="fas fa-exclamation-triangle" style="font-size:26px; margin-bottom:6px; display:block;"></i>
+                    <div style="font-weight:800; font-size:14.5px;">បរាជ័យ — មិនអាចបង្កើត KHQR បានទេ!</div>
+                    <div id="khqrErrorDetail" style="font-size:12px; margin-top:4px;"></div>
+                    <button class="btn-confirm btn-danger" style="margin-top:12px;" onclick="proceedToPayment('khqr')">
+                        <i class="fas fa-redo"></i> សាកល្បងម្ដងទៀត
+                    </button>
+                </div>
+
+                <div id="khqrSuccessBox" style="display:none;">
+                    <div class="khqr-clean-card">
+                        <div class="khqr-green-pill"><span id="orderQrAmountVal">0.00</span> <span>USD</span></div>
+                        <div class="khqr-banks-divider">
+                            <span class="khqr-dash-line"></span>
+                            <div class="khqr-banks-logos">
+                                <div class="khqr-aba-rect">ABA<span class="aba-apostrophe">'</span>&nbsp;BANK</div>
+                                <div class="khqr-acleda-lockup">
+                                    <div class="khqr-acleda-text"><strong>ACLEDA</strong><span>BANK</span></div>
+                                    <div class="khqr-acleda-circle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 7L12 19L19 7L12 11.5L5 7Z" fill="#d4a017"/><circle cx="15.5" cy="7.5" r="2.2" fill="#ffffff"/></svg></div>
+                                </div>
+                            </div>
+                            <span class="khqr-dash-line"></span>
+                        </div>
+                        <div class="khqr-frame-box"><img id="qrImage" src="" alt="KHQR"></div>
+                        <div id="paySummary" style="font-size:12px; color:#64748b; margin-bottom:8px; font-weight:700;"></div>
+                        <div class="khqr-clean-footer">
+                            <div class="khqr-timer-pill"><span class="khqr-timer-ring"></span> <span id="orderQrTimer">09:00</span></div>
+                            <button type="button" class="khqr-download-btn" onclick="downloadQrImage('qrImage', 'SINA_STORE_KHQR.png')">
+                                <i class="fas fa-download"></i> Download QR
+                            </button>
+                        </div>
+                        <a id="abaCheckoutLink" href="#" target="_blank" style="display:none; margin-top:10px; padding:9px 14px; background:#005d8f; color:#fff; border-radius:10px; text-decoration:none; font-size:12.5px; font-weight:700;">
+                            <i class="fas fa-external-link-alt"></i> បើក ABA Mobile
+                        </a>
+                    </div>
+
+                    <div id="btnConfirmOrderPaid" style="text-align:center; padding:12px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:14px; color:#1d4ed8; font-size:12.5px; font-weight:700; margin-bottom:10px;">
+                        <i class="fas fa-spinner fa-spin"></i> កំពុងរង់ចាំការបង់ប្រាក់... (Key នឹងលោតដោយស្វ័យប្រវត្តិ)
+                    </div>
+
+                    <button type="button" class="btn-confirm btn-danger" onclick="cancelActivePayment()">
+                        <i class="fas fa-times-circle"></i> បោះបង់ការបង់ប្រាក់
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Delivery Success -->
+            <div id="orderStep3" style="display:none;">
+                <div class="delivery-box">
+                    <i class="fas fa-check-circle" style="font-size:46px; color:#10b981; margin-bottom:8px;"></i>
+                    <h4 style="color:#065f46; font-size:18px; font-weight:800; margin-bottom:6px;">ការបង់ប្រាក់ជោគជ័យហើយ</h4>
+                    <div class="delivery-details-list">
+                        <div>• ទំនិញ : <strong id="deliveredProdName">-</strong></div>
+                        <div>• រយៈពេល : <strong id="deliveredDurLabel">-</strong></div>
+                        <div style="margin-top:4px;">• key របស់អ្នក :</div>
+                        <div class="delivery-key-row">
+                            <div class="delivery-code" id="deliveredStockText"></div>
+                            <button type="button" class="btn-copy-key" onclick="copyDeliveredKey()">
+                                <i class="fas fa-copy"></i> កូពី Key
+                            </button>
+                        </div>
+                    </div>
+                    <a href="#" id="deliveredLinkBtn" target="_blank" class="btn-link-jump">
+                        <i class="fas fa-external-link-alt"></i> ចុចទីនេះដើម្បីទៅដល់របៀបដាក់
+                    </a>
+                    <button type="button" class="btn-confirm btn-success" style="margin-top:8px;" onclick="closeModal('durationModal')">
+                        <i class="fas fa-home"></i> ត្រឡប់ទៅទំព័រដើម
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script>
+        // ================= TELEGRAM MINI APP SDK SETUP =================
+        const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+        if (tg) {
+            tg.ready();
+            tg.expand();
+            if (tg.colorScheme === 'dark' && localStorage.getItem('sina_theme_dark') === null) {
+                document.body.classList.add('dark-mode');
+            }
+            tg.BackButton.onClick(() => {
+                if (document.getElementById('durationModal').style.display === 'flex') {
+                    closeModal('durationModal');
+                } else if (!document.getElementById('viewServices').classList.contains('active-view')) {
+                    switchPageView('viewServices');
+                }
+            });
+        }
+
+        function haptic(type = 'light') {
+            try {
+                if (tg && tg.HapticFeedback) {
+                    if (type === 'success' || type === 'error') tg.HapticFeedback.notificationOccurred(type);
+                    else tg.HapticFeedback.impactOccurred(type);
+                }
+            } catch (e) {}
+        }
+
+        // Optional: if hosting HTML separately from bot.py, set API_BASE to your bot server HTTPS URL
+        const API_BASE = '';
+
+        // ================= GLOBAL STATE =================
+        let storeData = {
+            botName: 'SINA STORE',
+            contactAdmin: '@kingSina169',
+            maintenance: false,
+            profileImg: '',
+            bannerImg: '',
+            defaultProductMedia: null,
+            products: []
+        };
+        let currentUser = {
+            id: 0,
+            first_name: 'Guest',
+            username: '',
+            is_admin: false,
+            is_reseller: false,
+            balance: 0.00,
+            in_telegram: false
+        };
+
+        let currentProductId = null;
+        let selectedDurationId = null;
+        let orderQty = 1;
+        let activePaymentId = null;
+        let paymentPollInterval = null;
+        let qrCountdownInterval = null;
+        let toastTimer = null;
+
+        // ================= HELPERS =================
+        function showToast(msg) {
+            const el = document.getElementById('toastNotice');
+            if (!el) return;
+            el.innerText = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+        }
+
+        function escapeHTML(str) {
+            return String(str == null ? '' : str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function getAuthHeaders() {
+            const headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+            if (tg && tg.initData) {
+                headers['X-Telegram-Init-Data'] = tg.initData;
+            }
+            return headers;
+        }
+
+        async function apiFetch(path, options = {}) {
+            const url = API_BASE + path;
+            const opts = {
+                ...options,
+                headers: { ...getAuthHeaders(), ...(options.headers || {}) }
+            };
+            const res = await fetch(url, opts);
+            const data = await res.json().catch(() => ({ ok: false, error: 'Invalid server response' }));
+            return { ok: res.ok && data.ok !== false, status: res.status, data };
+        }
+
+        function stopTimers() {
+            if (paymentPollInterval) { clearInterval(paymentPollInterval); paymentPollInterval = null; }
+            if (qrCountdownInterval) { clearInterval(qrCountdownInterval); qrCountdownInterval = null; }
+            if (tg && tg.disableClosingConfirmation) {
+                try { tg.disableClosingConfirmation(); } catch (e) {}
+            }
+        }
+
+        function startCountdown(timerElId, seconds, onExpired) {
+            if (qrCountdownInterval) clearInterval(qrCountdownInterval);
+            let left = Math.max(60, Number(seconds) || 540);
+            function render() {
+                const m = Math.floor(left / 60);
+                const s = left % 60;
+                const el = document.getElementById(timerElId);
+                if (el) el.innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }
+            render();
+            qrCountdownInterval = setInterval(() => {
+                left--;
+                if (left <= 0) {
+                    stopTimers();
+                    const el = document.getElementById(timerElId);
+                    if (el) el.innerText = '00:00';
+                    if (onExpired) onExpired();
+                } else {
+                    render();
+                }
+            }, 1000);
+        }
+
+        async function downloadQrImage(imgId, filename) {
+            const imgEl = document.getElementById(imgId);
+            if (!imgEl || !imgEl.src) return showToast('មិនមានរូបភាព QR ទេ!');
+            try {
+                const res = await fetch(imgEl.src);
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = filename;
+                document.body.appendChild(a); a.click(); a.remove();
+                URL.revokeObjectURL(url);
+                showToast('✅ កំពុងទាញយក KHQR...');
+            } catch (e) {
+                window.open(imgEl.src, '_blank');
+            }
+        }
+
+        // ================= LOAD STORE FROM BOT BACKEND =================
+        async function loadStoreFromServer() {
+            try {
+                const r = await apiFetch('/api/store', { method: 'GET' });
+                if (r.ok && r.data && r.data.store) {
+                    storeData = r.data.store;
+                    if (r.data.user) currentUser = r.data.user;
+                    renderStorefront();
+                    return true;
+                }
+            } catch (e) {
+                console.warn('Backend offline or preview mode:', e);
+            }
+            // Fallback preview message if opened as local file without bot.py
+            const grid = document.getElementById('servicesGrid');
+            if (storeData.products.length === 0) {
+                grid.innerHTML = `<div class="no-result" style="display:block;">
+                    <i class="fas fa-server" style="font-size:24px;color:#f59e0b;margin-bottom:8px;display:block;"></i>
+                    សូមដំណើរការ <b>bot.py</b> ដើម្បីភ្ជាប់ទំនិញ និង KHQR ដោយស្វ័យប្រវត្តិ!
+                </div>`;
+            }
+            return false;
+        }
+
+        function updateBalanceUI() {
+            const bal = Number(currentUser.balance || 0).toFixed(2);
+            document.getElementById('userBalanceDisplay').innerText = bal;
+            document.getElementById('drawerBalance').innerText = bal;
+            document.getElementById('topupPageBalance').innerText = bal;
+        }
+
+        function renderStorefront() {
+            updateBalanceUI();
+
+            // Greeting strip for Telegram users
+            if (currentUser.in_telegram) {
+                document.getElementById('userGreetingStrip').style.display = 'flex';
+                document.getElementById('userGreetingText').innerText = `👋 សួស្ដី ${currentUser.first_name || 'User'}`;
+                document.getElementById('drawerUserName').innerText = currentUser.first_name || storeData.botName;
+                document.getElementById('resellerBadge').style.display = currentUser.is_reseller ? 'inline-block' : 'none';
+            }
+
+            // Contact admin link
+            const contact = String(storeData.contactAdmin || '@kingSina169').replace(/^@/, '');
+            const contactEl = document.getElementById('contactAdminLink');
+            if (contactEl) {
+                contactEl.href = `https://t.me/${contact}`;
+                contactEl.innerHTML = `<i class="fab fa-telegram-plane"></i> Contact Admin (@${escapeHTML(contact)})`;
+            }
+
+            // Profile logo
+            const logoEl = document.getElementById('headerProfileLogo');
+            const dLogoEl = document.getElementById('drawerProfileLogo');
+            if (storeData.profileImg && storeData.profileImg.trim() !== '') {
+                const imgHtml = `<img src="${storeData.profileImg.replace(/"/g, '&quot;')}" alt="Logo">`;
+                logoEl.innerHTML = imgHtml;
+                dLogoEl.innerHTML = imgHtml;
+            } else {
+                logoEl.innerHTML = 'S';
+                dLogoEl.innerHTML = 'S';
+            }
+
+            // Banner image
+            const bannerImgEl = document.getElementById('bannerBgImg');
+            const bannerScrimEl = document.getElementById('bannerDarkScrim');
+            if (storeData.bannerImg && storeData.bannerImg.trim() !== '') {
+                bannerImgEl.src = storeData.bannerImg;
+                bannerImgEl.style.display = 'block';
+                bannerScrimEl.style.display = 'block';
+            } else {
+                bannerImgEl.style.display = 'none';
+                bannerScrimEl.style.display = 'none';
+            }
+
+            // Products grid
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = '';
+
+            if (!storeData.products || storeData.products.length === 0) {
+                grid.innerHTML = `<div class="no-result" style="display:block;">
+                    <i class="fas fa-box-open" style="font-size:24px;color:#94a3b8;margin-bottom:8px;display:block;"></i>
+                    មិនទាន់មានទំនិញនៅឡើយទេ — សូមបង្កើតក្នុង Admin Panel របស់ Bot!
+                </div>`;
+                return;
+            }
+
+            storeData.products.forEach(prod => {
+                const totalStock = (prod.durations || []).reduce((acc, d) => acc + (d.is_unlimited ? 999 : (d.stock_count || 0)), 0);
+                const hasUnlim = (prod.durations || []).some(d => d.is_unlimited);
+                const card = document.createElement('div');
+                card.className = 'service-card';
+                card.style.background = prod.cardBg || 'linear-gradient(180deg, #dbeafe 0%, #ffffff 65%)';
+                card.setAttribute('data-name', prod.name.toLowerCase());
+                card.onclick = () => { haptic('light'); openDurationModal(prod.id); };
+
+                const hasImg = prod.image && prod.image.trim() !== '';
+                const iconStyle = hasImg ? 'background:#ffffff; border:1.5px solid #e2e8f0;' : `background:${prod.iconBg || '#1d63ff'};`;
+                const iconContent = hasImg
+                    ? `<img src="${prod.image.replace(/"/g, '&quot;')}" alt="${escapeHTML(prod.name)}">`
+                    : `<i class="${prod.icon || 'fas fa-box-open'}"></i>`;
+
+                const stockBadgeText = hasUnlim ? '♾️ Unlimited Stock' : (totalStock > 0 ? `ស្តុក៖ ${totalStock} Keys` : 'អស់ស្តុក');
+
+                card.innerHTML = `
+                    <div class="service-icon" style="${iconStyle}">${iconContent}</div>
+                    <div class="service-title">${escapeHTML(prod.name)}</div>
+                    <div class="service-stock-line">${stockBadgeText}</div>
+                    <button type="button" class="card-buy-now-btn"><i class="fas fa-shopping-cart"></i> ទិញឥឡូវនេះ</button>
+                `;
+                grid.appendChild(card);
+            });
+
+            const noRes = document.createElement('div');
+            noRes.className = 'no-result';
+            noRes.id = 'noResultMsg';
+            noRes.innerHTML = `<i class="fas fa-search" style="font-size:22px;margin-bottom:6px;display:block;color:#94a3b8;"></i>រកមិនឃើញទំនិញដែលស្វែងរកទេ!`;
+            grid.appendChild(noRes);
+        }
+
+        // ================= NAVIGATION & THEME =================
+        function openDrawer() {
+            haptic('light');
+            document.getElementById('drawerOverlay').style.display = 'block';
+            requestAnimationFrame(() => document.getElementById('sideDrawer').classList.add('open'));
+        }
+
+        function closeDrawer() {
+            document.getElementById('sideDrawer').classList.remove('open');
+            setTimeout(() => document.getElementById('drawerOverlay').style.display = 'none', 240);
+        }
+
+        function syncBackButton() {
+            if (!tg) return;
+            const modalOpen = document.getElementById('durationModal').style.display === 'flex';
+            const onHome = document.getElementById('viewServices').classList.contains('active-view');
+            if (modalOpen || !onHome) tg.BackButton.show();
+            else tg.BackButton.hide();
+        }
+
+        function switchPageView(viewId, menuBtnEl) {
+            closeDrawer();
+            document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active-view'));
+            document.getElementById(viewId).classList.add('active-view');
+
+            document.querySelectorAll('.drawer-item').forEach(btn => btn.classList.remove('active-menu'));
+            if (menuBtnEl) {
+                menuBtnEl.classList.add('active-menu');
+            } else {
+                const map = { viewServices: 'menuBtnServices', viewInvoices: 'menuBtnInvoices', viewTopup: 'menuBtnTopup', viewHowTo: 'menuBtnHowTo' };
+                if (map[viewId]) document.getElementById(map[viewId]).classList.add('active-menu');
+            }
+
+            if (viewId === 'viewInvoices') loadInvoices();
+            syncBackButton();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleSearchBar() {
+            const w = document.getElementById('searchBarWrapper');
+            const b = document.getElementById('toggleSearchBtn');
+            const inp = document.getElementById('searchInput');
+            w.classList.toggle('show');
+            b.classList.toggle('active-search');
+            if (w.classList.contains('show')) inp.focus();
+            else { inp.value = ''; filterServices(); }
+        }
+
+        function toggleThemeMode() {
+            const isDark = document.body.classList.toggle('dark-mode');
+            document.getElementById('themeToggleBtn').classList.toggle('active-pill', isDark);
+            document.getElementById('themeToggleIcon').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            localStorage.setItem('sina_theme_dark', isDark ? '1' : '0');
+        }
+
+        if (localStorage.getItem('sina_theme_dark') === '1') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('themeToggleBtn').classList.add('active-pill');
+            document.getElementById('themeToggleIcon').className = 'fas fa-sun';
+        }
+
+        function filterServices() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            const cards = document.querySelectorAll('#servicesGrid .service-card');
+            let count = 0;
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name') || '';
+                const match = !q || name.includes(q);
+                card.style.display = match ? 'block' : 'none';
+                if (match) count++;
+            });
+            const noRes = document.getElementById('noResultMsg');
+            if (noRes) noRes.style.display = (count === 0 && cards.length > 0) ? 'block' : 'none';
+        }
+
+        // ================= PRODUCT MEDIA HELPER =================
+        function detectMediaType(src) {
+            const s = String(src || '').trim();
+            if (/(youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)/i.test(s)) return 'youtube';
+            if (/drive\.google\.com\/file\/d\//i.test(s)) return 'iframe';
+            if (/\.(mp4|webm|ogg|mov|m4v|mkv)(\?.*)?$/i.test(s)) return 'video';
+            return 'image';
+        }
+
+        function toggleProductVideoSound(btn) {
+            const vid = document.getElementById('productDemoVideo');
+            if (!vid) return;
+            vid.muted = !vid.muted;
+            if (!vid.muted) {
+                vid.play().catch(() => {});
+            }
+            btn.innerHTML = vid.muted ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
+        }
+
+        function buildMediaHTML(mediaObj) {
+            if (!mediaObj || !mediaObj.src) return '';
+            const safe = String(mediaObj.src).replace(/"/g, '&quot;');
+            const type = mediaObj.type || detectMediaType(mediaObj.src);
+            if (type === 'youtube') {
+                const m = String(mediaObj.src).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+                const emb = m ? `https://www.youtube.com/embed/${m[1]}?autoplay=1&mute=1&loop=1&playlist=${m[1]}&playsinline=1` : safe;
+                return `<iframe src="${emb}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+            }
+            if (type === 'iframe') {
+                const m = String(mediaObj.src).match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+                const emb = m ? `https://drive.google.com/file/d/${m[1]}/preview` : safe;
+                return `<iframe src="${emb}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            }
+            if (type === 'video') {
+                return `
+                    <video id="productDemoVideo" src="${safe}" autoplay muted loop playsinline webkit-playsinline controls preload="metadata"></video>
+                    <button type="button" class="video-sound-toggle" onclick="toggleProductVideoSound(this)" title="Sound">
+                        <i class="fas fa-volume-mute"></i>
+                    </button>
+                `;
+            }
+            return `<img src="${safe}" alt="Banner Media">`;
+        }
+
+        // ================= PRODUCT MODAL & CHECKOUT =================
+        function openDurationModal(prodId) {
+            if (storeData.maintenance && !currentUser.is_admin) {
+                return showToast('🛠️ Bot Update សូមរងចាំ!');
+            }
+            const prod = storeData.products.find(p => String(p.id) === String(prodId));
+            if (!prod) return;
+
+            currentProductId = prod.id;
+            selectedDurationId = null;
+            orderQty = 1;
+            activePaymentId = null;
+
+            document.getElementById('orderStep1').style.display = 'block';
+            document.getElementById('orderStep2').style.display = 'none';
+            document.getElementById('orderStep3').style.display = 'none';
+            document.getElementById('modalServiceTitle').innerText = prod.name;
+
+            // Hero Header
+            const hasImg = prod.image && prod.image.trim() !== '';
+            const heroIconHtml = hasImg
+                ? `<img src="${prod.image.replace(/"/g, '&quot;')}" alt="${escapeHTML(prod.name)}">`
+                : `<i class="${prod.icon || 'fas fa-box-open'}"></i>`;
+            document.getElementById('productTopMediaBox').innerHTML = `
+                <div class="product-media-scrim"></div>
+                <div class="product-hero-overlay">
+                    <div class="product-hero-icon" style="${hasImg ? 'background:#fff;' : 'background:#1d63ff;'}">${heroIconHtml}</div>
+                    <div style="min-width:0;flex:1;">
+                        <div class="product-hero-title">${escapeHTML(prod.name)}</div>
+                        <div class="product-hero-sub"><i class="fas fa-cube"></i> ${(prod.durations || []).length} Packages • Instant Delivery</div>
+                    </div>
+                </div>
+                <div class="product-hero-trust-row">
+                    <span class="media-trust-pill"><i class="fas fa-shield-alt"></i> សុវត្ថិភាព 100%</span>
+                    <span class="media-trust-pill"><i class="fas fa-check-circle"></i> បង់ប្រាក់ដោយស្វ័យប្រវត្តិ</span>
+                    <span class="media-trust-pill"><i class="fas fa-bolt"></i> សេវាកម្មលឿនរហ័ស</span>
+                </div>
+            `;
+
+            // Video / Media Banner below Hero (clean, no overlapping text)
+            const videoBox = document.getElementById('productBottomVideoBox');
+            const media = (prod.topMedia && prod.topMedia.src) ? prod.topMedia : storeData.defaultProductMedia;
+            if (media && media.src) {
+                videoBox.innerHTML = buildMediaHTML(media);
+                videoBox.style.display = 'block';
+                const vid = videoBox.querySelector('video');
+                if (vid) {
+                    vid.muted = true;
+                    vid.playsInline = true;
+                    vid.play().catch(() => {});
+                }
+            } else {
+                videoBox.innerHTML = '';
+                videoBox.style.display = 'none';
+            }
+
+            // Render 2-Column Package Tiles
+            const list = document.getElementById('durationList');
+            list.innerHTML = '';
+            if (!prod.durations || prod.durations.length === 0) {
+                list.innerHTML = '<p style="grid-column:span 2;text-align:center;color:#64748b;font-size:13px;padding:12px;">មិនទាន់មានកញ្ចប់នៅឡើយទេ</p>';
+            } else {
+                let autoPicked = false;
+                prod.durations.forEach(dur => {
+                    const available = dur.is_unlimited || (dur.stock_count > 0);
+                    const tile = document.createElement('div');
+                    tile.className = 'pkg-card-tile' + (!available ? ' out-of-stock' : '');
+                    const stockText = dur.is_unlimited ? '♾️ Unlimited' : (available ? `ស្តុក៖ ${dur.stock_count}` : 'អស់ស្តុក');
+                    tile.innerHTML = `
+                        <div class="pkg-tile-icon" style="${hasImg ? 'background:#fff;border:1px solid #e2e8f0;' : 'background:#1d63ff;'}">${heroIconHtml}</div>
+                        <div class="pkg-tile-info">
+                            <div class="pkg-tile-title">${escapeHTML(dur.label)}</div>
+                            <div class="pkg-tile-price">$${Number(dur.price).toFixed(2)}</div>
+                            <div class="pkg-tile-stock">${stockText}</div>
+                        </div>
+                    `;
+                    if (available) {
+                        if (!autoPicked) {
+                            tile.classList.add('selected');
+                            selectedDurationId = dur.id;
+                            autoPicked = true;
+                        }
+                        tile.onclick = () => {
+                            haptic('light');
+                            document.querySelectorAll('#durationList .pkg-card-tile').forEach(el => el.classList.remove('selected'));
+                            tile.classList.add('selected');
+                            selectedDurationId = dur.id;
+                            orderQty = 1;
+                            updateOrderSummaryUI();
+                        };
+                    }
+                    list.appendChild(tile);
+                });
+            }
+
+            updateOrderSummaryUI();
+            document.getElementById('durationModal').style.display = 'flex';
+            syncBackButton();
+        }
+
+        function getSelectedDuration() {
+            const prod = storeData.products.find(p => String(p.id) === String(currentProductId));
+            if (!prod) return null;
+            return (prod.durations || []).find(d => String(d.id) === String(selectedDurationId)) || null;
+        }
+
+        function changeOrderQty(delta) {
+            const dur = getSelectedDuration();
+            if (!dur) return showToast('សូមជ្រើសរើសកញ្ចប់ជាមុន!');
+            const next = orderQty + delta;
+            if (next < 1) return;
+            if (!dur.is_unlimited && next > dur.stock_count) {
+                return showToast(`ស្តុកនៅសល់ត្រឹមតែ ${dur.stock_count} Keys ប៉ុណ្ណោះ!`);
+            }
+            haptic('light');
+            orderQty = next;
+            updateOrderSummaryUI();
+        }
+
+        function updateOrderSummaryUI() {
+            document.getElementById('orderQtyDisplay').innerText = orderQty;
+            const dur = getSelectedDuration();
+            const statusEl = document.getElementById('buyNowStatusText');
+            const buyBtn = document.getElementById('buyNowBtn');
+            const balBtn = document.getElementById('buyWithBalBtn');
+
+            if (!dur) {
+                document.getElementById('maxStockHint').innerText = 'សូមជ្រើសរើសកញ្ចប់ជាមុន';
+                document.getElementById('orderTotalDisplay').innerText = '0.00$';
+                statusEl.innerText = 'សូមជ្រើសរើសកញ្ចប់';
+                buyBtn.classList.add('is-disabled');
+                balBtn.style.display = 'none';
+                return;
+            }
+
+            const total = Number(dur.price) * orderQty;
+            document.getElementById('maxStockHint').innerText = dur.is_unlimited
+                ? 'ស្តុក៖ ♾️ Unlimited'
+                : `ស្តុកដែលមាន៖ ${dur.stock_count} Keys`;
+            document.getElementById('orderTotalDisplay').innerText = `${total.toFixed(2)}$`;
+            statusEl.innerHTML = `${escapeHTML(dur.label)} (x${orderQty}) — <strong>$${total.toFixed(2)}</strong>`;
+            buyBtn.classList.remove('is-disabled');
+
+            if (currentUser.in_telegram && Number(currentUser.balance || 0) >= total) {
+                balBtn.style.display = 'inline-flex';
+            } else {
+                balBtn.style.display = 'none';
+            }
+        }
+
+        function closeModal(id) {
+            if (id === 'durationModal') {
+                stopTimers();
+                const vb = document.getElementById('productBottomVideoBox');
+                if (vb) {
+                    const vid = vb.querySelector('video');
+                    if (vid) { try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch (e) {} }
+                    vb.innerHTML = '';
+                    vb.style.display = 'none';
+                }
+            }
+            document.getElementById(id).style.display = 'none';
+            syncBackButton();
+        }
+
+        async function proceedToPayment(method = 'khqr') {
+            const dur = getSelectedDuration();
+            const prod = storeData.products.find(p => String(p.id) === String(currentProductId));
+            if (!dur || !prod) return showToast('សូមជ្រើសរើសកញ្ចប់ដែលមានស្តុកជាមុន!');
+
+            haptic('medium');
+            stopTimers();
+
+            const totalPrice = Number(dur.price) * orderQty;
+            document.getElementById('orderStep1').style.display = 'none';
+            document.getElementById('orderStep2').style.display = 'block';
+            document.getElementById('khqrErrorBox').style.display = 'none';
+            document.getElementById('khqrSuccessBox').style.display = 'none';
+            document.getElementById('orderQrAmountVal').innerText = totalPrice.toFixed(2);
+            document.getElementById('paySummary').innerText = `${prod.name} • ${dur.label} (x${orderQty})`;
+            showToast(method === 'balance' ? 'កំពុងទូទាត់តាមសមតុល្យ...' : 'កំពុងបង្កើត ABA KHQR...');
+
+            try {
+                const r = await apiFetch('/api/order/create', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        kind: 'order',
+                        item_id: dur.item_id,
+                        qty: orderQty,
+                        pay_method: method
+                    })
+                });
+
+                if (!r.ok) {
+                    document.getElementById('khqrErrorBox').style.display = 'block';
+                    document.getElementById('khqrErrorDetail').innerText = (r.data && r.data.error) || 'មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ!';
+                    haptic('error');
+                    return;
+                }
+
+                // Instant delivery if paid by balance
+                if (r.data.status === 'paid') {
+                    if (typeof r.data.balance === 'number') {
+                        currentUser.balance = r.data.balance;
+                        updateBalanceUI();
+                    }
+                    showDeliverySuccess(r.data);
+                    loadStoreFromServer();
+                    return;
+                }
+
+                activePaymentId = r.data.payment_id;
+                document.getElementById('khqrSuccessBox').style.display = 'block';
+                document.getElementById('qrImage').src = r.data.qr_image;
+
+                const abaLink = document.getElementById('abaCheckoutLink');
+                if (r.data.aba_deeplink) {
+                    abaLink.href = r.data.aba_deeplink;
+                    abaLink.style.display = 'inline-flex';
+                } else {
+                    abaLink.style.display = 'none';
+                }
+
+                if (tg && tg.enableClosingConfirmation) {
+                    try { tg.enableClosingConfirmation(); } catch (e) {}
+                }
+
+                startCountdown('orderQrTimer', r.data.expires_in || 540, () => {
+                    showToast('⌛ QR បានផុតកំណត់ហើយ!');
+                    document.getElementById('orderStep2').style.display = 'none';
+                    document.getElementById('orderStep1').style.display = 'block';
+                });
+
+                startPollingOrder(activePaymentId, (resData) => {
+                    showDeliverySuccess(resData);
+                    loadStoreFromServer();
+                });
+            } catch (err) {
+                document.getElementById('khqrErrorBox').style.display = 'block';
+                document.getElementById('khqrErrorDetail').innerText = 'បណ្ដាញអ៊ីនធឺណិតមានបញ្ហា សូមសាកល្បងម្ដងទៀត!';
+                haptic('error');
+            }
+        }
+
+        function startPollingOrder(paymentId, onPaid) {
+            if (paymentPollInterval) clearInterval(paymentPollInterval);
+            paymentPollInterval = setInterval(async () => {
+                try {
+                    const r = await apiFetch(`/api/order/status?id=${encodeURIComponent(paymentId)}`, { method: 'GET' });
+                    if (!r.data) return;
+                    const st = String(r.data.status || '').toLowerCase();
+                    if (st === 'paid') {
+                        stopTimers();
+                        onPaid(r.data);
+                    } else if (st === 'expired' || st === 'cancelled' || st === 'failed') {
+                        stopTimers();
+                        showToast('❌ ការបង់ប្រាក់ត្រូវបានបោះបង់ ឬផុតកំណត់!');
+                        document.getElementById('orderStep2').style.display = 'none';
+                        document.getElementById('orderStep1').style.display = 'block';
+                    } else if (st === 'out_of_stock') {
+                        stopTimers();
+                        showToast('⚠️ អស់ស្តុក! សូមទាក់ទង Admin');
+                    }
+                } catch (e) {}
+            }, 2000);
+        }
+
+        async function cancelActivePayment() {
+            if (activePaymentId) {
+                try {
+                    await apiFetch('/api/order/cancel', {
+                        method: 'POST',
+                        body: JSON.stringify({ payment_id: activePaymentId })
+                    });
+                } catch (e) {}
+            }
+            activePaymentId = null;
+            stopTimers();
+            document.getElementById('orderStep2').style.display = 'none';
+            document.getElementById('orderStep1').style.display = 'block';
+            showToast('បានបោះបង់ការបង់ប្រាក់');
+        }
+
+        function showDeliverySuccess(data) {
+            haptic('success');
+            document.getElementById('orderStep1').style.display = 'none';
+            document.getElementById('orderStep2').style.display = 'none';
+            document.getElementById('orderStep3').style.display = 'block';
+
+            document.getElementById('deliveredProdName').innerText = data.product_name || '-';
+            const durText = (data.qty && data.qty > 1) ? `${data.plan_name} (x${data.qty})` : (data.plan_name || '-');
+            document.getElementById('deliveredDurLabel').innerText = durText;
+            document.getElementById('deliveredStockText').innerText = (data.keys || []).join('\n');
+
+            const linkBtn = document.getElementById('deliveredLinkBtn');
+            if (data.install_link) {
+                linkBtn.href = data.install_link;
+                linkBtn.style.display = 'inline-flex';
+            } else {
+                linkBtn.style.display = 'none';
+            }
+        }
+
+        async function copyDeliveredKey() {
+            const text = document.getElementById('deliveredStockText').innerText.trim();
+            if (!text) return showToast('មិនមាន Key ទេ!');
+            haptic('success');
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast('✅ បានកូពី Key រួចរាល់!');
+            } catch (e) {
+                const ta = document.createElement('textarea');
+                ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                document.execCommand('copy'); ta.remove();
+                showToast('✅ បានកូពី Key រួចរាល់!');
+            }
+        }
+
+        // ================= TOP UP BALANCE =================
+        function selectTopupAmount(amt, el) {
+            document.querySelectorAll('.topup-tier').forEach(t => t.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('customTopupInput').value = amt;
+        }
+
+        async function generateTopupQR() {
+            const val = parseFloat(document.getElementById('customTopupInput').value);
+            if (isNaN(val) || val <= 0) return showToast('សូមបញ្ចូលចំនួនទឹកប្រាក់ត្រឹមត្រូវ!');
+            stopTimers();
+            document.getElementById('topupQrSection').style.display = 'block';
+            document.getElementById('topupErrorBox').style.display = 'none';
+            document.getElementById('topupSuccessBox').style.display = 'none';
+            showToast('កំពុងបង្កើត KHQR...');
+
+            try {
+                const r = await apiFetch('/api/order/create', {
+                    method: 'POST',
+                    body: JSON.stringify({ kind: 'topup', amount: val })
+                });
+                if (!r.ok) {
+                    document.getElementById('topupErrorBox').style.display = 'block';
+                    document.getElementById('topupErrorDetail').innerText = (r.data && r.data.error) || 'មិនអាចបង្កើត KHQR បានទេ';
+                    return;
+                }
+                document.getElementById('topupSuccessBox').style.display = 'block';
+                document.getElementById('topupQrAmountVal').innerText = val.toFixed(2);
+                document.getElementById('topupQrImg').src = r.data.qr_image;
+                startCountdown('topupQrTimer', r.data.expires_in || 540, () => {
+                    showToast('⌛ KHQR បានផុតកំណត់!');
+                    document.getElementById('topupQrSection').style.display = 'none';
+                });
+                startPollingOrder(r.data.payment_id, (resData) => {
+                    haptic('success');
+                    currentUser.balance = resData.balance ?? (currentUser.balance + val);
+                    updateBalanceUI();
+                    document.getElementById('topupQrSection').style.display = 'none';
+                    document.getElementById('customTopupInput').value = '';
+                    showToast(`✅ បញ្ចូលប្រាក់ $${val.toFixed(2)} ជោគជ័យ!`);
+                });
+            } catch (e) {
+                document.getElementById('topupErrorBox').style.display = 'block';
+                document.getElementById('topupErrorDetail').innerText = 'មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ!';
+            }
+        }
+
+        // ================= INVOICES =================
+        async function loadInvoices() {
+            const box = document.getElementById('invoicesListContainer');
+            box.innerHTML = '<div style="text-align:center;padding:24px;color:#64748b;"><i class="fas fa-spinner fa-spin"></i> កំពុងទាញយក...</div>';
+            try {
+                const r = await apiFetch('/api/invoices', { method: 'GET' });
+                const list = (r.ok && r.data && r.data.invoices) ? r.data.invoices : [];
+                if (list.length === 0) {
+                    box.innerHTML = '<div style="text-align:center;padding:28px 10px;color:#64748b;font-size:13.5px;">មិនទាន់មានប្រវត្តិទិញនៅឡើយទេ</div>';
+                    return;
+                }
+                box.innerHTML = list.map(inv => `
+                    <div class="invoice-card">
+                        <div class="invoice-top">
+                            <strong>#${escapeHTML(inv.id)}</strong>
+                            <span style="background:#dcfce7;color:#15803d;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;">Paid ($${Number(inv.price).toFixed(2)})</span>
+                        </div>
+                        <div style="font-size:13px;font-weight:700;">${escapeHTML(inv.product)} — ${escapeHTML(inv.duration)}</div>
+                        <div style="font-size:11px;color:#64748b;margin-top:2px;">${escapeHTML(inv.date)}</div>
+                        <div class="delivery-code" style="margin-top:8px;">${escapeHTML(inv.stockData)}</div>
+                        ${inv.link ? `<a href="${escapeHTML(inv.link)}" target="_blank" style="display:inline-block;margin-top:8px;padding:6px 12px;background:#1d63ff;color:#fff;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;"><i class="fas fa-external-link-alt"></i> បើកលីងដំឡើង</a>` : ''}
+                    </div>
+                `).join('');
+            } catch (e) {
+                box.innerHTML = '<div style="text-align:center;padding:20px;color:#ef4444;">មិនអាចទាញយកវិក័យបត្របានទេ</div>';
+            }
+        }
+
+
+        // ================= INIT =================
+        loadStoreFromServer();
+    </script>
+</body>
+</html>
